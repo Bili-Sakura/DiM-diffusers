@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffusers-dim"
+version = "0.1.0"
+description = "Diffusers-style DiM (Diffusion Mamba) components."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "diffusers>=0.30.1",
+    "torch",
+    "safetensors",
+    "einops",
+]
+
+[project.optional-dependencies]
+mamba = ["mamba-ssm", "causal-conv1d>=1.2.0"]
+dev = ["pytest"]
+all = ["mamba-ssm", "causal-conv1d>=1.2.0"]
+
+[tool.setuptools.package-dir]
+"dim_diffusers" = "src/diffusers"
+
+[tool.setuptools]
+packages = [
+  "dim_diffusers",
+  "dim_diffusers.models",
+  "dim_diffusers.models.transformers",
+  "dim_diffusers.models.embeddings",
+  "dim_diffusers.pipelines",
+  "dim_diffusers.pipelines.dim",
+  "dim_diffusers.schedulers",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
